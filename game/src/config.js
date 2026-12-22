@@ -31,7 +31,7 @@ export const GARAGE = [
     speed: 0.74, accel: 0.92, handling: 0.9, colour: '#d6339e' },
 ];
 
-// Five original pasar-malam items. Every one reads before it hits: icon,
+// Six original pasar-malam items. Every one reads before it hits: icon,
 // colour and a one-line tell in the HUD slot.
 export const ITEMS = {
   sambal:  { name: 'SAMBAL BOOST',  icon: '🌶', colour: '#ff4b2e', tell: 'Chilli fire — big boost now' },
@@ -39,21 +39,22 @@ export const ITEMS = {
   kerupuk: { name: 'KERUPUK SHIELD',icon: '🛡', colour: '#ffd98a', tell: 'Cracker shield eats one hit' },
   esteh:   { name: 'ES TEH PUDDLE', icon: '🧋', colour: '#ffb84d', tell: 'Sweet-tea slick — rivals crawl' },
   petasan: { name: 'PETASAN HOMING',icon: '🧨', colour: '#ff5d8f', tell: 'Firecracker hunts the kart ahead' },
+  kopi:    { name: 'KOPI TUBRUK',   icon: '☕', colour: '#c98a4b', tell: 'Coffee surge — long boost + rain grip' },
 };
 export const ITEM_KEYS = Object.keys(ITEMS);
 
 // Comeback weighting: the further back you run, the stronger the box.
 // Position 1 mostly gets defence; position 8 mostly gets fire.
 export const ITEM_TABLE = [
-  // pos:   sambal durian kerupuk esteh petasan
-  /* 1 */ [ 0.05,  0.35,  0.40,   0.20, 0.00 ],
-  /* 2 */ [ 0.10,  0.30,  0.30,   0.20, 0.10 ],
-  /* 3 */ [ 0.18,  0.24,  0.22,   0.18, 0.18 ],
-  /* 4 */ [ 0.26,  0.18,  0.16,   0.16, 0.24 ],
-  /* 5 */ [ 0.34,  0.14,  0.12,   0.14, 0.26 ],
-  /* 6 */ [ 0.42,  0.10,  0.08,   0.12, 0.28 ],
-  /* 7 */ [ 0.50,  0.06,  0.06,   0.10, 0.28 ],
-  /* 8 */ [ 0.58,  0.04,  0.04,   0.08, 0.26 ],
+  // pos:   sambal durian kerupuk esteh petasan kopi
+  /* 1 */ [ 0.046, 0.322, 0.368, 0.184, 0.000, 0.080 ],
+  /* 2 */ [ 0.090, 0.270, 0.270, 0.180, 0.090, 0.100 ],
+  /* 3 */ [ 0.159, 0.211, 0.194, 0.158, 0.158, 0.120 ],
+  /* 4 */ [ 0.223, 0.155, 0.138, 0.138, 0.206, 0.140 ],
+  /* 5 */ [ 0.285, 0.118, 0.101, 0.118, 0.218, 0.160 ],
+  /* 6 */ [ 0.344, 0.082, 0.066, 0.098, 0.230, 0.180 ],
+  /* 7 */ [ 0.400, 0.048, 0.048, 0.080, 0.224, 0.200 ],
+  /* 8 */ [ 0.453, 0.031, 0.031, 0.062, 0.203, 0.220 ],
 ];
 
 export const GP_POINTS = [10, 8, 6, 5, 4, 3, 2, 1];
@@ -62,3 +63,11 @@ export const MODES = [
   { id: 'single', name: 'SINGLE RACE', blurb: 'One track, 8 becak-karts, 3 laps, items on' },
   { id: 'trial',  name: 'TIME TRIAL',  blurb: 'Solo vs your best-lap ghost · no items' },
 ];
+
+// Weather per race (seeded): rain cuts grip for everyone, kopi restores it.
+export const WEATHERS = [
+  { id:'clear', name:'CERAH', grip:1, tell:'Dry night-market tarmac' },
+  { id:'rain', name:'HUJAN DERAS', grip:0.55, tell:'Rain! Grip down — drift early, kopi helps' },
+  { id:'drizzle', name:'GERIMIS', grip:0.78, tell:'Drizzle — slightly slick corners' },
+];
+export function weatherFor(seed,trackIndex=0){ const r=((seed*2654435761)>>>0)%10; if(trackIndex===1) return WEATHERS[1]; return r<3?WEATHERS[1]:r<5?WEATHERS[2]:WEATHERS[0]; }

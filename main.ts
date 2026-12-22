@@ -2,7 +2,7 @@
 // standard library only). The game is game/ beside this file: plain static
 // files a desktop browser loads offline — an 8-kart becak racer round three
 // night-market circuits (drift mini-turbos, five pasar items, gang shortcuts,
-// Grand Prix / Single Race / Time Trial ghost, 16 badges). This program
+// Grand Prix / Single Race / Time Trial ghost, 20 badges). This program
 // copies game/ and screenshots/ to /output and writes /output/dossier.json,
 // the summary the judge reads, with the vendored make.fun library.
 //

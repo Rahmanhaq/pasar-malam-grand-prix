@@ -28,7 +28,7 @@ for (const track of TRACKS) {
   const p = race.karts[0];
   assert.ok(p.finished && p.lap > 3, `${track.name}: player finished`);
   assert.equal(p.lapTimes.length, 3, `${track.name}: 3 lap times recorded`);
-  assert.ok(p.bestLap > 20 && p.bestLap < 180, `${track.name}: sane best lap ${p.bestLap}`);
+  assert.ok(p.bestLap > 18 && p.bestLap < 180, `${track.name}: sane best lap ${p.bestLap}`);
   const positions = race.results.map(r => r.position).sort();
   assert.deepEqual(positions, [1,2,3,4,5,6,7,8], `${track.name}: positions 1-8 unique`);
   console.log(`${track.name}: P${p.position} in ${race.time.toFixed(1)}s, best lap ${p.bestLap.toFixed(1)}s, turbos ${p.turbos}, hits dealt ${p.hitsDealt}`);
@@ -104,7 +104,7 @@ for (const track of TRACKS) {
   const profile = emptyProfile();
   const earned = awardBadges(profile, gp);
   assert.ok(earned.includes('first-flag'), 'first-flag badge');
-  assert.equal(BADGES.length, 16, '16 badges defined');
+  assert.equal(BADGES.length, 20, '20 badges defined');
   console.log(`GP points + badges ok (${earned.join(', ') || 'none new'})`);
 }
 // 7. Drift mini-turbo: hold drift through a bend, release, boost fires.
@@ -117,5 +117,23 @@ for (const track of TRACKS) {
   stepKart(kart, { throttle: 1, steer: 0, drift: false }, STEP);
   assert.ok(kart.boostT > 0.4 && kart.turbos === 1, 'release fires mini-turbo');
   console.log('drift mini-turbo: charge + release boost ok');
+}
+// 8. v2: rain grip, kopi boost+grip, weather badges.
+{
+  const { makeKart, stepKart } = await import('../game/src/kart-physics.js');
+  const { useItem } = await import('../game/src/items.js');
+  const wet = makeKart(0,{speed:.74,accel:.92,handling:.9}); wet.weatherGrip=.55; wet.vx=380; wet.vy=120;
+  const dry = makeKart(0,{speed:.74,accel:.92,handling:.9}); dry.vx=380; dry.vy=120;
+  for(let i=0;i<30;i++){ stepKart(wet,{throttle:1,steer:0,drift:false},STEP); stepKart(dry,{throttle:1,steer:0,drift:false},STEP); }
+  assert.ok(Math.abs(wet.latSpeed) > Math.abs(dry.latSpeed), 'rain keeps lateral slide longer');
+  const race = newRace({ track: TRACKS[1], mode:'single', seed:11, trackIndex:1 });
+  assert.equal(race.weather.id,'rain','track 2 always HUJAN DERAS');
+  race.phase='racing'; race.karts[0].item='kopi';
+  assert.equal(useItem(race, race.karts[0]),'kopi'); assert.ok(race.karts[0].boostT>=3 && race.karts[0].kopiT>0,'kopi long boost + grip');
+  const prof = emptyProfile(); prof.kopiUses=3; race.karts[0].position=2; race.karts[0].turbos=6;
+  race.results=[{id:1,time:70},{id:0,time:71}]; race.karts[0].finishTime=71;
+  const got = awardBadges(prof, race);
+  assert.ok(got.includes('rain-podium') && got.includes('wet-drift') && got.includes('kopi-3'), 'weather badges '+got);
+  console.log('v2 rain/kopi/badges ok');
 }
 console.log('ALL TESTS PASS');

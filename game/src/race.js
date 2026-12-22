@@ -1,7 +1,7 @@
 // Race state machine: starting grid, countdown, laps measured against the
 // centreline, live positions, finish order, Grand Prix points and the
 // time-trial ghost. Pure simulation — render.js only draws this state.
-import { LAPS, RACERS, GARAGE, GP_POINTS } from './config.js';
+import { LAPS, RACERS, GARAGE, GP_POINTS, weatherFor } from './config.js';
 import { pointAt, nearestOnTrack, surfaceAt } from './tracks.js';
 import { makeKart, stepKart, collideKarts } from './kart-physics.js';
 import { makeItemBoxes, stepItemBoxes, rollItem, useItem, stepHazards, stepProjectiles } from './items.js';
@@ -24,7 +24,8 @@ export function gridSlot(track, slot) {
   return { x: p.x + nx * off, y: p.y + ny * off, angle: p.angle, s };
 }
 
-export function newRace({ track, mode = 'single', garageIndex = 0, seed = 7, gp = null }) {
+export function newRace({ track, mode = 'single', garageIndex = 0, seed = 7, gp = null, trackIndex = 0, weather = null }) {
+  const wx = weather || weatherFor(seed, trackIndex);
   const rng = seededRng(seed);
   const solo = mode === 'trial';
   const karts = [];
@@ -37,6 +38,7 @@ export function newRace({ track, mode = 'single', garageIndex = 0, seed = 7, gp 
     const kart = makeKart(i, stats);
     kart.name = RACERS[i].name;
     kart.aiSkill = isPlayer ? 1 : stats.skill;
+    kart.weatherGrip = wx.grip;
     kart.aiOffset = isPlayer ? 0 : (rng() * 1.4 - 0.7);
     kart.aiItemTimer = 3 + rng() * 5;
     const slot = solo ? 0 : (isPlayer ? 7 : i - 1);
@@ -49,7 +51,7 @@ export function newRace({ track, mode = 'single', garageIndex = 0, seed = 7, gp 
     karts.push(kart);
   }
   return {
-    track, mode, garageIndex, seed, rng, karts,
+    track, mode, garageIndex, seed, rng, karts, weather: wx,
     boxes: solo ? [] : makeItemBoxes(track),
     hazards: [], projectiles: [], events: [],
     phase: 'countdown', countdown: 3.2, time: 0,

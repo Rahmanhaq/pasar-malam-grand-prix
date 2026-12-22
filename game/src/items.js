@@ -45,6 +45,7 @@ export function useItem(race, kart) {
   kart.item = null;
   const behind = { x: kart.x - Math.cos(kart.angle) * 46, y: kart.y - Math.sin(kart.angle) * 46 };
   if (item === 'sambal') { kart.boostT = Math.max(kart.boostT, 1.9); kart.turboFlame = false; return 'boost'; }
+  if (item === 'kopi') { kart.boostT = Math.max(kart.boostT, 3.2); kart.kopiT = 6; return 'kopi'; }
   if (item === 'kerupuk') { kart.shield = true; return 'shield'; }
   if (item === 'durian') {
     race.hazards.push({ kind: 'durian', x: behind.x, y: behind.y, owner: kart.id, age: 0, life: 26 });

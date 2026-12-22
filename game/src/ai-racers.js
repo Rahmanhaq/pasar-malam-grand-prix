@@ -36,7 +36,7 @@ export function aiInput(race, kart, dt) {
   // Rubber band: trailing AI gets a whisper of pace, leaders ease a touch.
   const leader = race.karts.reduce((m, k) => Math.max(m, k.progress), 0);
   const gap = leader - kart.progress;
-  kart.aiPace = 1 + Math.max(-0.035, Math.min(0.075, gap / 9000));
+  kart.aiPace = 1 + Math.max(-0.045, Math.min(0.11, gap / 6500)); // v2: catch-up you can feel
 
   // Drift long bends when charge can pay off.
   const drift = Math.abs(diff) > 0.3 && speed > 240 && worstCurve > 0.12;
@@ -49,7 +49,7 @@ export function aiInput(race, kart, dt) {
       kart.progress - k.progress > 0 && kart.progress - k.progress < 260);
     const prey = race.karts.some(k => k.id !== kart.id &&
       k.progress - kart.progress > 0 && k.progress - kart.progress < 1500);
-    if (kart.item === 'sambal' && worstCurve < 0.14) useItemNow = true;
+    if ((kart.item === 'sambal' || kart.item === 'kopi') && worstCurve < 0.14) useItemNow = true;
     else if ((kart.item === 'durian' || kart.item === 'esteh') && chaser) useItemNow = true;
     else if (kart.item === 'petasan' && prey) useItemNow = true;
     else if (kart.item === 'kerupuk') useItemNow = true;

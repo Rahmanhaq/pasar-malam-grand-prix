@@ -16,7 +16,7 @@ function poseOnTrack(race, kart, s, lateralOff, angleKick = 0) {
 }
 
 export function coverShot() {
-  const race = newRace({ track: TRACKS[0], mode: 'single', garageIndex: 2, seed: 7 });
+  const race = newRace({ track: TRACKS[0], mode: 'gp', garageIndex: 2, seed: 7, gp: { round: 1, points: [18,14,20,9,11,5,7,3] }, weather: { id:'rain', name:'HUJAN DERAS', grip:0.55 } });
   race.phase = 'racing'; race.time = 4.2; race.message = ''; race.messageT = 0;
   // Whole grid just launched toward the FINISH banner, player surging to 3rd.
   const order = [1, 2, 0, 3, 4, 5, 6, 7];
@@ -29,7 +29,7 @@ export function coverShot() {
     kart.position = slot + 1; kart.lap = 1;
     kart.progress = s - race.track.length;
   });
-  race.karts[0].item = 'sambal'; race.karts[0].boostT = 1.4; race.playerItemFlash = 0.4;
+  race.karts[0].item = 'kopi'; race.karts[0].kopiT = 5; race.karts[0].boostT = 1.4; race.playerItemFlash = 0.4;
   race.karts[2].item = 'petasan'; race.karts[4].shield = true; race.karts[5].item = 'durian';
   // Bring a row of gift boxes into the frame just past the finish line.
   race.boxes.slice(0, 3).forEach((box, i) => {
@@ -52,7 +52,7 @@ export function titleShot() {
 }
 
 export function actionShot() {
-  const race = newRace({ track: TRACKS[1], mode: 'single', garageIndex: 1, seed: 11 });
+  const race = newRace({ track: TRACKS[1], mode: 'single', garageIndex: 1, seed: 11, trackIndex: 1 });
   race.phase = 'racing'; race.time = 54.6;
   race.message = 'DURIAN HIT!'; race.messageT = 2;
   const base = race.track.length * 0.42;

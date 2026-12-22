@@ -311,6 +311,7 @@ function drawHud(ctx, race, time) {
   ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; ctx.stroke();
   text(ctx, `LAP ${Math.min(p.lap, LAPS)}/${LAPS}`, 36, 50, 44, '#ffd23f');
   text(ctx, `⏱ ${formatTime(race.time)}   BEST ${formatTime(p.bestLap)}`, 36, 94, 19, '#ffffff', 'left', 'Arial');
+  if (race.weather && race.weather.id !== 'clear') { ctx.fillStyle='rgba(10,30,60,0.85)'; rr(ctx,18,128,252,40,12); ctx.fill(); ctx.strokeStyle='#38bdf8'; ctx.lineWidth=2.5; ctx.stroke(); text(ctx, `🌧 ${race.weather.name} · grip ${Math.round(race.weather.grip*100)}%`, 36, 154, 19, '#bfe9ff', 'left', 'Arial'); }
   // Position (top-right) + live standings.
   ctx.fillStyle = 'rgba(12,6,28,0.78)'; rr(ctx, W - 270, 16, 252, 104, 16); ctx.fill();
   ctx.strokeStyle = '#ff2e88'; ctx.stroke();
@@ -396,6 +397,7 @@ export function drawRace(ctx, race, time, view = null) {
   const grad = ctx.createRadialGradient(W/2, H/2, H/2.1, W/2, H/2, H);
   grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(5,2,16,0.42)');
   ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+  if (race.weather && race.weather.id !== 'clear') { ctx.strokeStyle='rgba(150,210,255,0.5)'; ctx.lineWidth=2; ctx.beginPath(); const n=race.weather.id==='rain'?150:70; for(let i=0;i<n;i++){ const x=((i*173+time*420)%(W+80))-40, y=((i*311+time*900)%(H+60))-30; ctx.moveTo(x,y); ctx.lineTo(x-7,y+22);} ctx.stroke(); }
   drawHud(ctx, race, time);
 }
 
@@ -436,7 +438,7 @@ export function drawTitle(ctx, menu, profile, time) {
     }
   }
   outlined(ctx, '★ PASAR MALAM GRAND PRIX ★', W / 2, 104, 56, '#ffd23f');
-  outlined(ctx, 'BECAK KART CHAOS — 8 karts · 3 tracks · 5 items · drift turbos · gang shortcuts', W / 2, 150, 23, '#ff9ecb');
+  outlined(ctx, 'BECAK KART CHAOS — 8 karts · 3 tracks · 6 items · drift turbos · gang shortcuts', W / 2, 150, 23, '#ff9ecb');
   // Track cards.
   menu.tracks.forEach((track, i) => {
     const x = 60 + i * 400, y = 182, w = 368, h = 238;

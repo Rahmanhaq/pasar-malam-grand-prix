@@ -1,4 +1,4 @@
-// Sixteen badges + star bank that unlocks the garage. Stored in localStorage
+// Twenty badges + star bank that unlocks the garage. Stored in localStorage
 // when available; pure evaluation function so node tests can verify unlocks.
 export const BADGES = [
   { id: 'first-flag',    name: 'First Flag',       tell: 'Finish any race' },
@@ -17,10 +17,14 @@ export const BADGES = [
   { id: 'photo-finish',  name: 'Photo Finish',     tell: 'Win by under 1 second' },
   { id: 'trial-ghost',   name: 'Ghost Chaser',     tell: 'Set a time-trial ghost lap' },
   { id: 'star-collector',name: 'Star Collector',   tell: 'Bank 5 stars, unlock Bianglala GT' },
+  { id: 'rain-podium',   name: 'Rain Becak',       tell: 'Podium in HUJAN DERAS rain' },
+  { id: 'kopi-3',        name: 'Kopi Tubruk Fan',  tell: 'Use 3 Kopi Tubruk (career)' },
+  { id: 'wet-drift',     name: 'Wet Drift Raja',   tell: '5 mini-turbos in one rainy race' },
+  { id: 'cup-sweep',     name: 'Cup Sweep',        tell: 'Win a GP race on every track' },
 ];
 
 export function emptyProfile() {
-  return { badges: {}, stars: 0, sambalUses: 0, shortcuts: {}, races: 0, wins: 0 };
+  return { badges: {}, stars: 0, sambalUses: 0, kopiUses: 0, shortcuts: {}, gpWins: {}, races: 0, wins: 0 };
 }
 
 export function loadProfile(storage) {
@@ -59,6 +63,10 @@ export function awardBadges(profile, race) {
   if (pos === 1 && second && second.time && second.time - player.finishTime < 1) give('photo-finish');
   if (race.mode === 'trial' && race.ghost.best) give('trial-ghost');
   if (profile.stars >= 5) give('star-collector');
+  if (race.weather && race.weather.id === 'rain' && pos <= 3) give('rain-podium');
+  if (race.weather && race.weather.id !== 'clear' && player.turbos >= 5) give('wet-drift');
+  if ((profile.kopiUses||0) >= 3) give('kopi-3');
+  if (race.mode === 'gp' && pos === 1) { profile.gpWins = profile.gpWins || {}; profile.gpWins[race.track.id] = true; if (Object.keys(profile.gpWins).length >= 3) give('cup-sweep'); }
   if (race.mode === 'gp' && race.gp && race.gp.round >= 2) {
     const best = Math.max(...race.gp.points);
     if (race.gp.points[0] === best) give('gp-champion');

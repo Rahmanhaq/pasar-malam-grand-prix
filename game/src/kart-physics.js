@@ -10,7 +10,7 @@ export function makeKart(id, stats) {
     stats, // {speed, accel, handling} 0..1
     lap: 1, s: 0, prevS: 0, nearIndex: 0, lateral: 0, surface: 'road',
     progress: 0, position: id + 1, finished: false, finishTime: 0,
-    item: null, shield: false, boostT: 0, spinT: 0, slowT: 0,
+    item: null, shield: false, boostT: 0, kopiT: 0, weatherGrip: 1, spinT: 0, slowT: 0,
     drifting: false, driftCharge: 0, driftDir: 0,
     itemCooldown: 0, aiSkill: 1, aiOffset: 0, aiItemTimer: 0,
     bestLap: Infinity, lapStart: 0, lapTimes: [], hitsTaken: 0, hitsDealt: 0,
@@ -30,6 +30,7 @@ export function maxSpeed(kart) {
 // input: {throttle -1..1, steer -1..1, drift bool}
 export function stepKart(kart, input, dt) {
   kart.boostT = Math.max(0, kart.boostT - dt);
+  kart.kopiT = Math.max(0, (kart.kopiT||0) - dt);
   kart.slowT = Math.max(0, kart.slowT - dt);
   kart.itemCooldown = Math.max(0, kart.itemCooldown - dt);
   if (kart.spinT > 0) {
@@ -73,7 +74,8 @@ export function stepKart(kart, input, dt) {
   if (Math.abs(fwd) < 2 && input.throttle === 0) fwd = 0;
 
   // Grip: lateral velocity dies fast on road, slowly while drifting.
-  const grip = kart.drifting ? 2.1 : 9.5;
+  const wg = kart.kopiT > 0 ? 1 : (kart.weatherGrip ?? 1);
+  const grip = (kart.drifting ? 2.1 : 9.5) * wg;
   lat *= Math.exp(-grip * dt);
 
   const nfx = Math.cos(kart.angle), nfy = Math.sin(kart.angle);

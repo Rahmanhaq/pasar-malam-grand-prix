@@ -45,7 +45,7 @@ addEventListener('resize', fit); fit();
 
 function startRace(trackIndex, modeId, gp = null) {
   race = newRace({ track: TRACKS[trackIndex], mode: modeId,
-    garageIndex: menu.garageIndex, seed: seed + trackIndex * 131, gp });
+    garageIndex: menu.garageIndex, seed: seed + trackIndex * 131, gp, trackIndex });
   screen = 'race'; view = null; coverTitle = false;
   paused = false; awarded = false; earnedBadges = []; lastCountdown = 4;
   status.textContent = `Race started: ${TRACKS[trackIndex].name}, ${modeId}. Lap 1 of 3.`;
@@ -57,6 +57,7 @@ function handleEvents(events) {
     if (ev.type === 'pickup' && ev.kart === 0) sfx.pickup();
     if (ev.type === 'use' && ev.kart === 0) {
       if (ev.kind === 'boost') { sfx.boost(); profile.sambalUses++; }
+      else if (ev.kind === 'kopi') { sfx.boost(); profile.kopiUses = (profile.kopiUses||0)+1; }
       else if (ev.kind === 'shield') sfx.shield();
       else if (ev.kind === 'fire') sfx.fire();
       else sfx.drop();

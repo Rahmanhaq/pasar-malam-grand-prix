@@ -21,7 +21,7 @@ the game. Drift the bends to charge a blue mini-turbo, grab gift boxes
 - **3 modes** — Grand Prix (3 tracks, points 10-8-6-5-4-3-2-1), Single
   Race, Time Trial against your best-lap ghost.
 - **Garage of 3 becak-karts** (speed/accel/handling trade-offs, star
-  unlocks), **16 badges**, 7 named rivals (Sate King, Ratu Bianglala,
+  unlocks), **20 badges**, 7 named rivals (Sate King, Ratu Bianglala,
   Nona Durian…), minimap, live standings, procedural engine + sfx.
 - Drive ↑↓←→/WASD · Drift SHIFT (release = turbo) · Item SPACE · Pause P.
   Offline static files, no network, no build step.
